@@ -61,7 +61,12 @@ EOF
 fi
 
 # The PS5 changes to llama.cpp (patches/), as scripts/build-llama.sh applies them.
+# 0006 is upstream in master (float_json), 0007/0009 are already in the tree or
+# not needed on this build; skip them so a rebuild does not re-apply stale hunks.
 for p in "$root"/patches/*.patch; do
+    case "$(basename "$p")" in
+        0006-*|0007-*|0009-*) continue ;;
+    esac
     git -C "$llama" apply --reverse --check "$p" 2>/dev/null || git -C "$llama" apply "$p"
 done
 # stable-diffusion.cpp and its ggml: their own PS5 series (patches/sdcpp, patches/sdggml).

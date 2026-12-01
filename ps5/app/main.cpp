@@ -719,7 +719,7 @@ struct Models {
             std::filesystem::create_directories(kScratch, ec);
             setenv("LLAMA_TOOLS_ROOT", kScratch, 1);
             chdir(kScratch);
-            args.insert(args.end(), { "--tools", kTools });
+            args.insert(args.end(), { "--tools", kTools, "--allow-unauthenticated-tools" });
         }
         for (const auto & a : args) {
             std::printf("ps5lm-app: arg %s\n", a.c_str());

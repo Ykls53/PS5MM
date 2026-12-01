@@ -113,8 +113,9 @@ bool synthesize(const std::string & text, const std::string & voice, const std::
     // 怀疑就是这里没释放干净。
     llama_synchronize(g_e.lctx);
 
-    mtmd_helper::gen_audio gen(g_e.lctx, g_e.mctx);
-    if (!gen.ctx) {
+    mtmd_helper::gen_audio gen;
+    gen.init(g_e.lctx, g_e.mctx);
+    if (!gen.valid()) {
         err = "could not start the audio generator";
         return false;
     }
@@ -130,7 +131,7 @@ bool synthesize(const std::string & text, const std::string & voice, const std::
         }
     }
 
-    mtmd_helper_gen_audio_inp inp{};
+    mtmd_helper_gen_audio_inp inp = mtmd_helper_gen_audio_inp_default();
     inp.seq_id      = 0;
     inp.prompt      = text.c_str();
     inp.prompt_len  = text.size();
